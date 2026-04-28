@@ -25,7 +25,14 @@ export function PatientProvider({ children }: { children: ReactNode }) {
   const [patients, setPatients] = useState<Patient[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<ViewMode>('grid');
+  const [viewMode, setViewMode] = useState<ViewMode>(
+    () => (localStorage.getItem('patientViewMode') as ViewMode) || 'grid',
+  );
+
+  const persistViewMode = useCallback((mode: ViewMode) => {
+    setViewMode(mode);
+    localStorage.setItem('patientViewMode', mode);
+  }, []);
 
   const loadPatients = useCallback(async () => {
     setLoading(true);
@@ -50,10 +57,10 @@ export function PatientProvider({ children }: { children: ReactNode }) {
       loading,
       error,
       viewMode,
-      setViewMode,
+      setViewMode: persistViewMode,
       refresh: loadPatients,
     }),
-    [patients, loading, error, viewMode, loadPatients],
+    [patients, loading, error, viewMode, persistViewMode, loadPatients],
   );
 
   return (
