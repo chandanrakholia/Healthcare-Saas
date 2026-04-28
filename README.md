@@ -1,74 +1,109 @@
-# React + TypeScript + Vite
+# MedBoard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A healthcare management dashboard built with React, TypeScript, and Firebase.
 
-Currently, two official plugins are available:
+**Live:** [healthcare-saas-kohl.vercel.app](https://healthcare-saas-kohl.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Authentication** — Google sign-in and email/password login via Firebase Auth
+- **Dashboard** — Summary cards with key metrics (total patients, appointments, recovery rate) and recent activity feed
+- **Analytics** — Patient growth line chart and appointment trends bar chart powered by Recharts
+- **Patient Management** — Browse patients in grid or list view with loading skeletons and empty states
+- **Push Notifications** — Browser notification support with in-app toast fallbacks
+- **Service Worker** — Registered for offline caching via `public/sw.js`
+- **Protected Routes** — Unauthenticated users are redirected to the login page
+- **Responsive Layout** — Collapsible sidebar with mobile-friendly navigation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Layer        | Technology                          |
+|--------------|-------------------------------------|
+| Framework    | React 19                            |
+| Language     | TypeScript                          |
+| Build Tool   | Vite                                |
+| Routing      | React Router v7 (client-side SPA)   |
+| Auth & Backend | Firebase Authentication           |
+| Charts       | Recharts                            |
+| Styling      | CSS Modules                         |
+| Deployment   | Vercel                              |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js 18+
+- A Firebase project with Authentication enabled (Email/Password and Google providers)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Setup
+
+```bash
+git clone https://github.com/<your-username>/Healthcare-Saas.git
+cd Healthcare-Saas
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Create a `.env` file in the project root:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
 ```
-# Healthcare-Saas
+
+### Development
+
+```bash
+npm run dev
+```
+
+Opens the app at `http://localhost:5173`.
+
+### Build
+
+```bash
+npm run build
+```
+
+Output goes to `dist/`.
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+├── app/                  # Router, layouts, providers, error boundary
+├── components/           # Shared UI components (Button, Card, Input, etc.)
+├── hooks/                # Custom hooks (useNotification, useToast)
+├── modules/
+│   ├── auth/             # Login page, AuthContext
+│   ├── dashboard/        # Dashboard page
+│   ├── analytics/        # Analytics page with charts
+│   └── patients/         # Patients page, PatientContext, grid/list views
+├── services/
+│   ├── api/              # Data fetching (dashboard, patients)
+│   └── firebase/         # Firebase config and auth helpers
+├── styles/               # Global reset and design tokens
+├── types/                # Shared TypeScript types
+├── utils/                # Helpers (cn, format, validation)
+└── workers/              # Service worker registration
+```
+
+## Deployment
+
+Deployed on Vercel as a static SPA. The `vercel.json` rewrites all routes to `index.html` so client-side routing works on refresh/direct navigation.
+
+If using Google sign-in, add your deployment domain to **Firebase Console > Authentication > Settings > Authorized domains**.
+
+## Demo Credentials
+
+If Google sign-in is unavailable, use:
+
+| Email            | Password |
+|------------------|----------|
+| temp@gmail.com   | temp123  |
